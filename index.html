@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kazudeve の島々 | 公開アプリリンク集</title>
+<style>
+  :root{ --ink:#22304a; --accent:#3b82c4; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+        color:var(--ink); background:linear-gradient(180deg,#eef5fb 0%,#f7fbfe 60%,#eef5fb 100%);
+        min-height:100vh; }
+  header{ position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+          padding:12px 18px; background:rgba(255,255,255,.75); backdrop-filter:blur(10px);
+          border-bottom:1px solid rgba(34,48,74,.08); }
+  .burger{ width:42px; height:42px; border-radius:12px; border:1px solid rgba(34,48,74,.12);
+           background:#fff; cursor:pointer; display:flex; flex-direction:column;
+           align-items:center; justify-content:center; gap:5px; flex:none; }
+  .burger span{ display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .burger:hover{ border-color:var(--accent); }
+  h1{ font-size:19px; letter-spacing:.06em; }
+  header p{ font-size:12px; color:#5b7ba5; margin-left:2px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:26px 16px 60px; }
+  .stage{ position:relative; width:100%; border-radius:24px; overflow:hidden;
+          box-shadow:0 24px 60px rgba(90,140,190,.18); }
+  .stage img.scene{ display:block; width:100%; height:auto; }
+  /* clickable hotspots over buildings */
+  .hot{ position:absolute; transform:translate(-50%,-50%); border-radius:18px;
+        text-decoration:none; -webkit-tap-highlight-color:transparent; }
+  .hot::before{ content:""; position:absolute; inset:0; border-radius:18px;
+        background:rgba(255,255,255,0); border:2px solid rgba(59,130,196,0);
+        transition:all .18s ease; }
+  .hot:hover::before,.hot:focus-visible::before{ background:rgba(255,255,255,.14);
+        border-color:rgba(59,130,196,.55); box-shadow:0 10px 30px rgba(90,140,190,.25); }
+  .hot .tag{ position:absolute; left:50%; bottom:-14px; transform:translate(-50%,100%);
+        white-space:nowrap; font-size:clamp(13px,2.2vw,21px); font-weight:700; letter-spacing:.05em;
+        color:var(--ink); background:rgba(255,255,255,.94); border:1px solid rgba(34,48,74,.10);
+        padding:.42em 1.1em; border-radius:999px; box-shadow:0 8px 20px rgba(90,140,190,.20);
+        transition:transform .18s ease; pointer-events:none; }
+  .hot:hover .tag{ transform:translate(-50%,100%) scale(1.05); }
+  .hot .tag.dark{ background:#22304a; color:#fff; border-color:#22304a; }
+  .soon{ position:absolute; transform:translate(-50%,-50%); white-space:nowrap;
+         font-size:clamp(10px,1.5vw,14px); font-weight:700; letter-spacing:.08em; color:#48607f;
+         background:rgba(255,255,255,.78); border:1px solid rgba(34,48,74,.08);
+         padding:.32em .9em; border-radius:999px; pointer-events:none; }
+  .note{ text-align:center; color:#5b7ba5; font-size:13px; margin-top:18px; }
+  /* sidebar */
+  .scrim{ position:fixed; inset:0; background:rgba(34,48,74,.35); opacity:0; pointer-events:none;
+          transition:opacity .25s; z-index:50; }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+  aside{ position:fixed; top:0; left:0; height:100dvh; width:min(330px,86vw); z-index:60;
+         background:#fff; box-shadow:20px 0 50px rgba(34,48,74,.18);
+         transform:translateX(-105%); transition:transform .28s ease;
+         padding:22px 20px; overflow-y:auto; }
+  aside.open{ transform:translateX(0); }
+  aside h2{ font-size:15px; letter-spacing:.08em; margin-bottom:4px; }
+  aside .sub{ font-size:12px; color:#5b7ba5; margin-bottom:18px; }
+  .item{ border:1px solid rgba(34,48,74,.10); border-radius:14px; padding:13px 14px; margin-bottom:12px; }
+  .item b{ font-size:14.5px; display:block; margin-bottom:3px; }
+  .item p{ font-size:12px; color:#5b7ba5; line-height:1.55; margin-bottom:9px; }
+  .item .links{ display:flex; gap:8px; }
+  .item a{ font-size:12px; font-weight:700; text-decoration:none; color:#fff; background:var(--accent);
+           padding:6px 12px; border-radius:999px; }
+  .item a.repo{ background:#fff; color:var(--ink); border:1px solid rgba(34,48,74,.18); }
+  .item.empty{ border-style:dashed; color:#8aa3bd; }
+  .item.empty b{ color:#8aa3bd; }
+  footer{ text-align:center; color:#8aa3bd; font-size:12px; padding:0 16px 34px; }
+</style>
+</head>
+<body>
+<header>
+  <button class="burger" id="burger" aria-label="アプリ一覧を開く"><span></span><span></span><span></span></button>
+  <div>
+    <h1>kazudeve の島々</h1>
+    <p>公開アプリリンク集</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stage">
+    <img class="scene" src="images/scene-crop.jpg" alt="アプリの島々">
+    <!-- buildings (positions in % of the scene image) -->
+    <a class="hot" href="https://kazudeve.github.io/shift-manager/" target="_blank" rel="noopener"
+       style="left:22.6%; top:43.5%; width:23%; height:28%;" aria-label="シフト管理">
+      <span class="tag" style="bottom:-6px;">シフト管理</span></a>
+    <a class="hot" href="https://github.com/kazudeve" target="_blank" rel="noopener"
+       style="left:50.6%; top:43.5%; width:21%; height:24%;" aria-label="GitHub">
+      <span class="tag dark" style="bottom:-10px;">GitHub</span></a>
+    <a class="hot" href="https://kazudeve.github.io/shiori-app/" target="_blank" rel="noopener"
+       style="left:76.8%; top:40%; width:23%; height:40%;" aria-label="Trip-Planner">
+      <span class="tag" style="bottom:-4px;">Trip-Planner</span></a>
+    <a class="hot" href="https://kazudeve.github.io/mermaid-svg/" target="_blank" rel="noopener"
+       style="left:38.4%; top:62.4%; width:16%; height:24%;" aria-label="Mermaid SVG 変換">
+      <span class="tag" style="bottom:-8px;">Mermaid SVG</span></a>
+    <!-- empty islands -->
+    <span class="soon" style="left:47.5%; top:25.5%;">近日公開</span>
+    <span class="soon" style="left:36%; top:34%;">近日公開</span>
+    <span class="soon" style="left:60%; top:34%;">近日公開</span>
+    <span class="soon" style="left:58.5%; top:68%;">近日公開</span>
+    <span class="soon" style="left:47.5%; top:81.5%;">近日公開</span>
+  </div>
+  <p class="note">建物をタップするとアプリが開きます。左上の三本線から一覧でも開けます。</p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside id="side" aria-label="アプリ一覧">
+  <h2>アプリ一覧</h2>
+  <p class="sub">ダッシュボード形式の一覧です。</p>
+
+  <div class="item">
+    <b>シフト管理</b>
+    <p>バーのシフト希望を集めて確定するアプリ（スタッフ用／店長用）</p>
+    <div class="links">
+      <a href="https://kazudeve.github.io/shift-manager/" target="_blank" rel="noopener">アプリを開く</a>
+      <a class="repo" href="https://github.com/kazudeve/shift-manager" target="_blank" rel="noopener">リポジトリ</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <b>Trip-Planner</b>
+    <p>旅行のしおり作成アプリ</p>
+    <div class="links">
+      <a href="https://kazudeve.github.io/shiori-app/" target="_blank" rel="noopener">アプリを開く</a>
+      <a class="repo" href="https://github.com/kazudeve/shiori-app" target="_blank" rel="noopener">リポジトリ</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <b>Mermaid SVG 変換</b>
+    <p>Mermaid記法からSVG画像を作るアプリ。色の指定やPNG保存もできます</p>
+    <div class="links">
+      <a href="https://kazudeve.github.io/mermaid-svg/" target="_blank" rel="noopener">アプリを開く</a>
+      <a class="repo" href="https://github.com/kazudeve/mermaid-svg" target="_blank" rel="noopener">リポジトリ</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <b>GitHub（kazudeve）</b>
+    <p>その他のリポジトリはこちら</p>
+    <div class="links">
+      <a href="https://github.com/kazudeve" target="_blank" rel="noopener">プロフィールを開く</a>
+    </div>
+  </div>
+
+  <div class="item empty">
+    <b>空き島 ×5</b>
+    <p>新しいアプリができたら、ここに島が増えます。</p>
+  </div>
+</aside>
+
+<footer>© kazudeve</footer>
+
+<script>
+  const side = document.getElementById('side');
+  const scrim = document.getElementById('scrim');
+  const toggle = (open) => { side.classList.toggle('open', open); scrim.classList.toggle('open', open); };
+  document.getElementById('burger').addEventListener('click', () => toggle(!side.classList.contains('open')));
+  scrim.addEventListener('click', () => toggle(false));
+</script>
+</body>
+</html>
